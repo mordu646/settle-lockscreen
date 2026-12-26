@@ -236,7 +236,9 @@ export class LockScreen {
 
         try {
             const ramp = this._settings.get_int('settle-ramp-ms');
-            const position = await video.slowToStop(delay, ramp, settling);
+            const atEnd = this._settings.get_boolean('settle-at-end');
+            const position =
+                await video.slowToStop(delay, ramp, settling, atEnd);
             if (settling.is_cancelled())
                 return;
 
