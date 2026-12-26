@@ -19,6 +19,8 @@ The shell cannot decode video inside a wallpaper actor without stalling the comp
 3. mpv starts at the saved position. The layers go into the desktop's and the lock screen's wallpaper actors and fade in over 600 ms. Since the frame under them is the frame mpv starts on, nothing jumps. The video plays while the display is on, for `lock-play-seconds` of display-on time.
 4. At unlock it keeps moving for `settle-delay-ms`, slows to a stop over `settle-ramp-ms` and pauses. mpv saves the frame as `new-frame.png`, which becomes `stop-frame.png` and the wallpaper. Once the shell has loaded it (or after 3 s), the video fades out and mpv is stopped. Locking again during the slow-down plays on.
 
+With `video-path-dark` set, `Setup` works on one style at a time, the one `color-scheme` names: its video, its files and its wallpaper key. A change of `color-scheme` stops the playback, and starts the other video if the screen is locked.
+
 If the wallpaper changes while the extension waits on something, even to the extension's own first frame, it stops and leaves the wallpaper alone.
 
 ## Private shell API

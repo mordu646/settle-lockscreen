@@ -59,6 +59,8 @@ export class LockScreen {
         Main.screenShield.connectObject('locked-changed',
             () => this._onLockedChanged(), this);
         this._power = new DisplayPower(() => this._onDisplayPower());
+        this._setup.interface.connectObject('changed::color-scheme',
+            () => this._onStyleChanged(), this);
         if (Main.screenShield.locked)
             this._onLockedChanged();
     }
@@ -78,6 +80,7 @@ export class LockScreen {
         this._power.destroy();
         this._power = null;
 
+        this._setup.interface.disconnectObject(this);
         this._settings = null;
         this._setup = null;
     }
@@ -104,6 +107,19 @@ export class LockScreen {
             this._video.setPlaying(this._power.on);
         else if (this._state === State.IDLE && !this._playedThisLock)
             this._scheduleStart();
+    }
+
+    // The shell shows the other style's wallpaper now, so its video takes
+    // over. The one that was playing keeps the position it last stopped at.
+    _onStyleChanged() {
+        if (!this._setup.hasDarkVideo)
+            return;
+
+        this._stop();
+        if (Main.screenShield.locked) {
+            this._playedThisLock = false;
+            this._scheduleStart();
+        }
     }
 
     // Hack: at a lock the shell rebuilds this class once for each earlier
@@ -156,8 +172,12 @@ export class LockScreen {
             ...Main.layoutManager._bgManagers,
             ...Main.screenShield._dialog._bgManagers,
         ];
-        for (const manager of managers)
+        for (const manager of managers) {
             this._addLayer(manager.backgroundActor);
+            // a wallpaper that is still loading, after a change of style
+            if (manager._newBackgroundActor)
+                this._addLayer(manager._newBackgroundActor);
+        }
 
         this._state = State.PLAYING;
         video.show(FADE_IN_MS);

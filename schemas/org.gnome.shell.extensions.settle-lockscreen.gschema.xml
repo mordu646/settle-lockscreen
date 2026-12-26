@@ -8,6 +8,11 @@
       <summary>Video to play</summary>
       <description>Any file mpv can play. Empty means clip.mp4 in ~/.local/share/settle-lockscreen.</description>
     </key>
+    <key name="video-path-dark" type="s">
+      <default>''</default>
+      <summary>Video to play in the dark style</summary>
+      <description>Any file mpv can play. Empty means the same video in both styles.</description>
+    </key>
     <key name="lock-play-seconds" type="i">
       <range min="5" max="3600"/>
       <default>120</default>
