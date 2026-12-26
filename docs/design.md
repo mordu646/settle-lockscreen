@@ -1,6 +1,6 @@
 # Design
 
-How the extension works and why it is built this way, for reviewers and for anyone changing it. README.md has the user's view; docs/login-screen.md has the system install.
+How the extension works and why it is built this way, for reviewers and for anyone changing it. details.md has the user's view; docs/login-screen.md has the system install.
 
 ## A player outside the shell
 

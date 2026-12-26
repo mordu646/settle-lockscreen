@@ -1,0 +1,109 @@
+<p align="center">
+  <img src="data/settle-lockscreen.svg" width="96" alt="Symbol von Settle Lockscreen">
+</p>
+
+# Settle Lockscreen
+
+**Settle Lockscreen** spielt ein Video hinter dem Sperrbildschirm von GNOME ab. Nach dem Entsperren läuft es kurz weiter, wird langsamer und bleibt stehen. Das letzte Bild wird dein Hintergrund, und beim nächsten Sperren geht es dort weiter.
+
+🇬🇧 [English version](README.md) · 🔧 [Details (englisch)](docs/details.md) · 🌊 [Originalprojekt](https://github.com/uofm-matt/settle-lockscreen)
+
+> **Fork** von [uofm-matt/settle-lockscreen](https://github.com/uofm-matt/settle-lockscreen), von dort kommt der schwierige Teil.
+> Getestet unter Fedora 45 mit GNOME 51 auf einem MacBook Pro 13" 2020 (A2251).
+
+| Hell | Dunkel |
+|---|---|
+| ![Sperrbildschirm im hellen Stil: ein Fluss am Tag](docs/screenshots/day.jpg) | ![Sperrbildschirm im dunklen Stil: derselbe Fluss bei Nacht](docs/screenshots/night.jpg) |
+
+## Was dieser Fork ergänzt
+
+| Funktion | Was sie macht | Im Original? |
+|---|---|---|
+| **Klarer Sperrbildschirm** | Legt fest, wie viel von GNOMEs Unschärfe und Abdunklung bleibt, getrennt für Uhr und Passwortfeld | Angeboten in [Pull Request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
+| **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Noch nicht angeboten |
+| **App-Symbol** | Öffnet die Einstellungen aus der App-Übersicht, ohne Terminal | Noch nicht angeboten |
+
+Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
+
+## Installieren
+
+Du brauchst GNOME 50 oder 51 mit GDM und mpv:
+
+```bash
+sudo dnf install mpv
+git clone https://github.com/mordu646/settle-lockscreen.git
+cd settle-lockscreen
+tools/pack.sh
+gnome-extensions install --force settle-lockscreen@uofm-matt.github.io.shell-extension.zip
+```
+
+Ab- und wieder anmelden, dann:
+
+```bash
+gnome-extensions enable settle-lockscreen@uofm-matt.github.io
+```
+
+Für das App-Symbol, im selben Ordner:
+
+```bash
+install -Dm644 data/settle-lockscreen.desktop -t ~/.local/share/applications
+install -Dm644 data/settle-lockscreen.svg -t ~/.local/share/icons/hicolor/scalable/apps
+```
+
+## Benutzen
+
+Das Einstellungsfenster ist auf Englisch.
+
+1. **Settle Lockscreen** in der App-Übersicht öffnen.
+2. Bei **Video** einen Clip wählen und, wenn du magst, einen zweiten bei **Video in the dark style**.
+3. **Make the first frame the wallpaper** anklicken. Das ersetzt deinen Hintergrund.
+4. **Blur behind the clock** und **Darkening behind the clock** auf 0 stellen. Dann ist das Video klar, bis du dein Passwort eingibst.
+5. Mit <kbd>Super</kbd>+<kbd>L</kbd> sperren.
+
+<p align="center">
+  <img src="docs/screenshots/preferences.png" width="480" alt="Das Einstellungsfenster">
+</p>
+
+### Gut zu wissen
+
+- **Kein Video dabei:** Es geht jede Datei, die mpv abspielt. Quellen für freie Clips stehen in den [Details](docs/details.md#where-to-get-a-video).
+- **Wechsel zwischen hell und dunkel:** Wechselt der Stil im gesperrten Zustand, übernimmt das andere Video. Wechselt er danach, siehst du bis zum nächsten Sperren das letzte Bild dieses Stils.
+- **Akku:** mpv läuft nur im gesperrten Zustand und ein paar Sekunden danach. Auf dem MacBook brauchte es für einen Clip in 1080p (H.264) etwa 6 % eines CPU-Kerns und 155 MB.
+
+## Wenn etwas nicht klappt
+
+**Das Video erscheint nicht.** Unter **Status** in den Einstellungen steht der Grund. Wenn du Blur my Shell nutzt, schalte dort die Unschärfe für den Sperrbildschirm aus, denn sie verdeckt das Video.
+
+**„Make the first frame the wallpaper“ tut nichts.** Wähle zuerst ein Video.
+
+**Eine kurze Pause beim Entsperren.** GNOME lädt in diesem Moment deine Erweiterungen neu. Mit Blur my Shell und Dash2Dock Lite waren es hier etwa 0,13 Sekunden. Wir haben versucht, das Video so lange anzuhalten. Das brachte fast nichts und ist deshalb nicht im Fork.
+
+**Etwas anderes?** Wenn es auch im Original passiert, melde es bitte [dort](https://github.com/uofm-matt/settle-lockscreen/issues).
+
+## Entfernen
+
+```bash
+gnome-extensions uninstall settle-lockscreen@uofm-matt.github.io
+rm ~/.local/share/applications/settle-lockscreen.desktop
+rm ~/.local/share/icons/hicolor/scalable/apps/settle-lockscreen.svg
+```
+
+Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` löschst, denn dort liegt der aktuelle.
+
+<details>
+<summary><b>Was getestet ist und was nicht</b></summary>
+
+- **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll.
+- **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand.
+- **Nicht getestet:** echte externe Monitore, GNOME 50 und die Variante für den Anmeldebildschirm. ESLint und Shellcheck liefen für die Änderungen nicht.
+
+</details>
+
+## Lizenz
+
+[GPL-2.0-or-later](LICENSE) © uofm-matt, Änderungen von mordu.
+
+Die Bilder `day.jpg`, `night.jpg` und `preferences.png` zeigen eine animierte Bearbeitung des [Hintergrunds von Fedora 42](https://fedoraproject.org/wiki/Design) vom Fedora Design Team und stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Dieser Fork gehört nicht zum Fedora-Projekt.
+
+---
+von **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
