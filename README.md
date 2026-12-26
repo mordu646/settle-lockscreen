@@ -19,8 +19,8 @@ gnome-extensions install --force settle-lockscreen@uofm-matt.github.io.shell-ext
 
 It stays idle, and your wallpaper stays as it is, until all of these are true:
 
-1. **There is a video**: `~/.local/share/settle-lockscreen/clip.mp4`, or any file mpv can play chosen in the preferences.
-2. **Your wallpaper, light and dark, is the video's first frame**, `~/.local/share/settle-lockscreen/first-frame.jpg`. The video starts from it, so nothing jumps when it fades in. *Make its first frame the wallpaper* in the preferences saves it with mpv and sets it. From the first unlock on, the extension sets the wallpaper itself.
+1. **There is a video**: `~/.local/share/settle-lockscreen/clip.mp4`, or any file mpv can play chosen in the preferences. The dark style can have a video of its own.
+2. **Your wallpaper, light and dark, is the video's first frame**, `~/.local/share/settle-lockscreen/first-frame.jpg`. The video starts from it, so nothing jumps when it fades in. With a video for each style, each style's wallpaper is its own video's first frame, `first-frame.jpg` and `first-frame-dark.jpg`. *Make the first frame the wallpaper* in the preferences saves them with mpv and sets them. From the first unlock on, the extension sets the wallpaper itself.
 3. **Power saver is off**, unless `play-in-power-saver` is set.
 
 If it stays idle, the preferences window says why.
@@ -40,6 +40,7 @@ Pick a clip that loops without a visible cut and is at least as large as your sc
 
 - `extension.js` builds a `LockScreen` (`lockScreen.js`). The system install's `extension-login.js` also builds a `Greeter` (`greeter.js`) on the login screen, and in the session a `LoginFrame`, which takes the login screen's frame if `takeFrame.js` did not.
 - `video.js` is one playback, shared by both: mpv (`player.js`), its window, the layers that show it and how long it may play. `cover.js` makes a layer that covers a monitor. `lockBlur.js` scales the lock screen's blur and darkening, with the sums in `blend.js`. `setup.js` knows where the files are, whether everything needed to play is in place, and how to make a frame the wallpaper; the preferences window uses it too.
+- With a video for each style, the dark one has its own files, named `-dark`, and changes only the dark wallpaper, so each resumes where it last stopped. If the style changes while the screen is locked, the other video takes over.
 - mpv draws into a window that is never shown. A `Clutter.Clone` of it sits inside each wallpaper actor, so whatever draws over the wallpaper draws over the video.
 - At unlock the video slows to a stop, mpv saves that frame as `~/.local/share/settle-lockscreen/new-frame.png`, and it becomes `stop-frame.png` and the desktop picture before the video fades away.
 - `handOff.js` carries the login screen's last frame to the session, and `takeFrame.js` with `settle-lockscreen-login.service` takes it before the shell starts. None of them is in the extensions.gnome.org zip.
@@ -62,7 +63,7 @@ Things that bite when changing it:
 - Two monitors, and enabling the second one while locked, were tested only with virtual monitors in a headless GNOME 51 shell, not with real ones.
 - Version 0.3 was tested in VMs on Fedora 44 (GNOME 50) and Ubuntu 26.10 (GNOME 51). Version 0.1 was also tested on Ubuntu 26.04, Fedora Rawhide and an Intel laptop running GNOME 51, and earlier versions also ran on CachyOS (GNOME 51).
 
-Besides running mpv, it writes `new-frame.png`, `stop-frame.png`, `state.json` and, from the preferences, `first-frame.jpg` in `~/.local/share/settle-lockscreen/`, and sets the desktop picture. The system install also writes `login-frame-stamp` there.
+Besides running mpv, it writes `new-frame.png`, `stop-frame.png`, `state.json` and, from the preferences, `first-frame.jpg` in `~/.local/share/settle-lockscreen/`, and sets the desktop picture. With a dark video there are also `stop-frame-dark.png`, `state-dark.json` and `first-frame-dark.jpg`. The system install also writes `login-frame-stamp` there.
 
 ## Licence
 
