@@ -57,6 +57,17 @@ gnome-extensions enable settle-lockscreen@uofm-matt.github.io
   <img src="docs/screenshots/preferences.png" width="480" alt="The preferences window">
 </p>
 
+### On the login screen too
+
+The video can also play on GDM's login screen after a restart. The original has the code for this, and this fork adds a script for Fedora that sets it up:
+
+```bash
+tools/pack.sh login
+sudo tools/login-screen.sh install /path/to/clip.mp4
+```
+
+This installs the extension system-wide and sets your own copy aside. Signing in takes a few seconds longer, because the video slows to a stop first. To undo it, run `sudo tools/login-screen.sh remove`. More in [the login screen's notes](docs/login-screen.md).
+
 ### Good to know
 
 - **No video included:** any file mpv can play works. The [details](docs/details.md#where-to-get-a-video) name sources for free clips.
@@ -86,10 +97,10 @@ Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, b
 <details>
 <summary><b>What was tested, and what was not</b></summary>
 
-- **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log.
+- **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log. Also one restart and sign-in with the login screen set up.
 - **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked. The same with Blur my Shell's lock screen blur on.
 - **Play to the end:** in the same shell with a 20-second clip, also locking again while the video plays on.
-- **Not tested:** real external monitors, GNOME 50, and the variant for the login screen. ESLint and shellcheck have not been run on the changes.
+- **Not tested:** real external monitors, and GNOME 50. ESLint and shellcheck have not been run on the changes.
 
 </details>
 
