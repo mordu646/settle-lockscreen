@@ -119,7 +119,7 @@ export default class SettleLockscreenPreferences extends ExtensionPreferences {
         group.add(spinRow(settings, 'settle-ramp-ms', 'Slow-down',
             'Milliseconds from full speed to a stop', 200, 10000, 100));
         group.add(switchRow(settings, 'settle-at-end', 'Play to the end',
-            'After unlock, stop where the clip ends'));
+            'After unlock or login, stop where the clip ends'));
         group.add(switchRow(settings, 'hardware-decoding',
             'Hardware decoding', 'Turn off if the video glitches'));
         group.add(switchRow(settings, 'play-in-power-saver',

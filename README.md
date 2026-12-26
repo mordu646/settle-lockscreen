@@ -2,7 +2,7 @@
 
 A GNOME Shell extension (`settle-lockscreen@uofm-matt.github.io`, GNOME 50 and 51) in which a video plays behind the lock screen and keeps moving for a moment after you unlock. Then it slows to a stop, and the frame it stopped on becomes your desktop picture. At the next lock the video carries on from that frame.
 
-Nothing runs while you use the desktop. The decoder is a separate `mpv` process that exists only from lock until a few seconds after unlock. Installed system-wide, it can also play behind GDM's login screen and hand its last frame to the desktop at login (see [docs/login-screen.md](docs/login-screen.md)).
+Nothing runs while you use the desktop. The decoder is a separate `mpv` process that exists only from lock until a few seconds after unlock, or with *Play to the end* until the clip has ended. Installed system-wide, it can also play behind GDM's login screen and hand its last frame to the desktop at login, where it can play on to the end (see [docs/login-screen.md](docs/login-screen.md)).
 
 Other projects play video behind the lock screen: [Live Lock Screen](https://extensions.gnome.org/extension/9419/live-lock-screen) by nick-redwill, and its fork [LiveLockPaper](https://github.com/DeLuca21/LiveLockPaper), which can also play the video as the desktop wallpaper. Neither keeps the frame the video stopped on as the desktop picture or resumes from it. Both are AGPL-3.0 and no code was taken from them; the one idea borrowed is writing to mpv's socket through a queue instead of blocking.
 
