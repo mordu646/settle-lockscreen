@@ -25,7 +25,7 @@ It stays idle, and your wallpaper stays as it is, until all of these are true:
 
 If it stays idle, the preferences window says why.
 
-The preferences window sets the video, how long it plays at a time, how long it keeps moving after an unlock and how long it takes to stop. It sets how much of the shell's blur and darkening the lock screen keeps, separately behind the clock and behind the password: at 0 behind the clock and 100 behind the password, the video is clear until you type. It also turns hardware decoding off, for a GPU on which the video glitches, and lets it play in power saver.
+The preferences window sets the video, how long it plays at a time, how long it keeps moving after an unlock and how long it takes to stop. With "Play to the end" it moves on to the end of the clip and stops there. It sets how much of the shell's blur and darkening the lock screen keeps, separately behind the clock and behind the password: at 0 behind the clock and 100 behind the password, the video is clear until you type. It also turns hardware decoding off, for a GPU on which the video glitches, and lets it play in power saver.
 
 ## Where to get a video
 

@@ -22,6 +22,7 @@
 | **Klarer Sperrbildschirm** | Legt fest, wie viel von GNOMEs Unschärfe und Abdunklung bleibt, getrennt für Uhr und Passwortfeld | Angeboten in [Pull Request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Noch nicht angeboten |
 | **Verträgt sich mit Blur my Shell** | Zeigt das Video auch, wenn in Blur my Shell der „Sperrbildschirm“ an ist. Solange Settle ein Video zu spielen hat, gelten dort die Unschärfe-Einstellungen von Settle | Noch nicht angeboten |
+| **Bis zum Ende laufen** | Nach dem Entsperren wird das Video erst am Ende des Clips langsamer statt nach ein paar Sekunden mitten in der Bewegung | Noch nicht angeboten |
 
 Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
 
@@ -51,7 +52,8 @@ Das Einstellungsfenster ist auf Englisch.
 2. Bei **Video** einen Clip wählen und, wenn du magst, einen zweiten bei **Video in the dark style**.
 3. **Make the first frame the wallpaper** anklicken. Das ersetzt deinen Hintergrund.
 4. **Blur behind the clock** und **Darkening behind the clock** auf 0 stellen. Dann ist das Video klar, bis du dein Passwort eingibst.
-5. Mit <kbd>Super</kbd>+<kbd>L</kbd> sperren.
+5. **Play to the end** einschalten, wenn das Video erst am Ende des Clips stehen bleiben soll.
+6. Mit <kbd>Super</kbd>+<kbd>L</kbd> sperren.
 
 <p align="center">
   <img src="docs/screenshots/preferences.png" width="480" alt="Das Einstellungsfenster">
@@ -61,13 +63,15 @@ Das Einstellungsfenster ist auf Englisch.
 
 - **Kein Video dabei:** Es geht jede Datei, die mpv abspielt. Quellen für freie Clips stehen in den [Details](docs/details.md#where-to-get-a-video).
 - **Wechsel zwischen hell und dunkel:** Wechselt der Stil im gesperrten Zustand, übernimmt das andere Video. Wechselt er danach, siehst du bis zum nächsten Sperren das letzte Bild dieses Stils.
-- **Akku:** mpv läuft nur im gesperrten Zustand und ein paar Sekunden danach. Auf dem MacBook brauchte es für einen Clip in 1080p (H.264) etwa 6 % eines CPU-Kerns und 155 MB.
+- **Akku:** mpv läuft nur im gesperrten Zustand und ein paar Sekunden danach, mit **Play to the end** bis etwas länger als ein Durchlauf des Clips. Auf dem MacBook brauchte es für einen Clip in 1080p (H.264) etwa 6 % eines CPU-Kerns und 155 MB.
 
 ## Wenn etwas nicht klappt
 
 **Das Video erscheint nicht.** Unter **Status** in den Einstellungen steht der Grund.
 
 **„Make the first frame the wallpaper“ tut nichts.** Wähle zuerst ein Video.
+
+**Beim Passwort ist es zu unscharf.** Stelle **Blur behind the password** niedriger, zum Beispiel auf 5. 100 ist GNOMEs eigene Stärke.
 
 **Eine kurze Pause beim Entsperren.** GNOME lädt in diesem Moment deine Erweiterungen neu. Mit Blur my Shell und Dash2Dock Lite waren es hier etwa 0,13 Sekunden. Wir haben versucht, das Video so lange anzuhalten. Das brachte fast nichts und ist deshalb nicht im Fork.
 
@@ -86,6 +90,7 @@ Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` l�
 
 - **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll.
 - **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand. Dasselbe auch mit eingeschaltetem „Sperrbildschirm“ in Blur my Shell.
+- **Play to the end:** in derselben Shell mit einem Clip von 20 Sekunden, auch mit erneutem Sperren, während das Video noch läuft.
 - **Nicht getestet:** echte externe Monitore, GNOME 50 und die Variante für den Anmeldebildschirm. ESLint und Shellcheck liefen für die Änderungen nicht.
 
 </details>

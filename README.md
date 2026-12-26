@@ -22,6 +22,7 @@
 | **Clear lock screen** | Sets how much of GNOME's blur and darkening stays, separately behind the clock and behind the password | Offered in [pull request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Not yet offered |
 | **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Not yet offered |
+| **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be | Not yet offered |
 
 Without changes in the preferences, the extension looks and works like the original.
 
@@ -49,7 +50,8 @@ gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 2. Choose a **Video** and, if you like, a **Video in the dark style**.
 3. Click **Make the first frame the wallpaper**. This replaces your wallpaper.
 4. Set **Blur behind the clock** and **Darkening behind the clock** to 0. The video is then clear until you type your password.
-5. Lock with <kbd>Super</kbd>+<kbd>L</kbd>.
+5. Turn on **Play to the end** if the video should stop only where the clip ends.
+6. Lock with <kbd>Super</kbd>+<kbd>L</kbd>.
 
 <p align="center">
   <img src="docs/screenshots/preferences.png" width="480" alt="The preferences window">
@@ -59,13 +61,15 @@ gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 
 - **No video included:** any file mpv can play works. The [details](docs/details.md#where-to-get-a-video) name sources for free clips.
 - **Changing between light and dark:** if the style changes while the screen is locked, the other video takes over. If it changes afterwards, you see that style's last frame until the next lock.
-- **Battery:** mpv runs only while the screen is locked and for a few seconds after. On the MacBook it used about 6% of one CPU core and 155 MB for a 1080p H.264 clip.
+- **Battery:** mpv runs only while the screen is locked and for a few seconds after, or with **Play to the end** for up to a little over the clip's length. On the MacBook it used about 6% of one CPU core and 155 MB for a 1080p H.264 clip.
 
 ## Troubleshooting
 
 **The video does not show.** Look at **Status** in the preferences, which says why.
 
 **"Make the first frame the wallpaper" does nothing.** Choose a video first.
+
+**The password screen is too blurred.** Lower **Blur behind the password**, for example to 5. 100 is GNOME's own strength.
 
 **A short pause at unlock.** GNOME reloads your extensions at that moment. With Blur my Shell and Dash2Dock Lite it was about 0.13 seconds here. We tried holding the video still meanwhile, but it gained next to nothing, so it is not in this fork.
 
@@ -84,6 +88,7 @@ Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, b
 
 - **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log.
 - **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked. The same with Blur my Shell's lock screen blur on.
+- **Play to the end:** in the same shell with a 20-second clip, also locking again while the video plays on.
 - **Not tested:** real external monitors, GNOME 50, and the variant for the login screen. ESLint and shellcheck have not been run on the changes.
 
 </details>

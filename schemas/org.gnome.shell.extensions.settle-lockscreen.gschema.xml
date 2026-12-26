@@ -29,6 +29,11 @@
       <default>1500</default>
       <summary>How long the slow-down to a stop takes</summary>
     </key>
+    <key name="settle-at-end" type="b">
+      <default>false</default>
+      <summary>Play on to the end of the clip before it stops</summary>
+      <description>The slow-down then ends where the clip does, however long that takes. settle-delay-ms is the least it plays on.</description>
+    </key>
     <key name="play-in-power-saver" type="b">
       <default>false</default>
       <summary>Play while the power-saver profile is on</summary>
