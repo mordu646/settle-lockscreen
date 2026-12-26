@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="data/settle-lockscreen.svg" width="96" alt="Settle Lockscreen icon">
+  <img src="docs/icon.svg" width="96" alt="Settle Lockscreen icon">
 </p>
 
 # Settle Lockscreen
@@ -22,7 +22,6 @@
 | **Clear lock screen** | Sets how much of GNOME's blur and darkening stays, separately behind the clock and behind the password | Offered in [pull request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Not yet offered |
 | **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Not yet offered |
-| **App icon** | Opens the preferences from the app overview, without a terminal | Not yet offered |
 
 Without changes in the preferences, the extension looks and works like the original.
 
@@ -44,16 +43,9 @@ Log out and back in, then:
 gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 ```
 
-For the app icon, from the same folder:
-
-```bash
-install -Dm644 data/settle-lockscreen.desktop -t ~/.local/share/applications
-install -Dm644 data/settle-lockscreen.svg -t ~/.local/share/icons/hicolor/scalable/apps
-```
-
 ## Usage
 
-1. Open **Settle Lockscreen** from the app overview.
+1. Open the preferences: in Extension Manager or the Extensions app, or with `gnome-extensions prefs settle-lockscreen@uofm-matt.github.io`.
 2. Choose a **Video** and, if you like, a **Video in the dark style**.
 3. Click **Make the first frame the wallpaper**. This replaces your wallpaper.
 4. Set **Blur behind the clock** and **Darkening behind the clock** to 0. The video is then clear until you type your password.
@@ -83,8 +75,6 @@ install -Dm644 data/settle-lockscreen.svg -t ~/.local/share/icons/hicolor/scalab
 
 ```bash
 gnome-extensions uninstall settle-lockscreen@uofm-matt.github.io
-rm ~/.local/share/applications/settle-lockscreen.desktop
-rm ~/.local/share/icons/hicolor/scalable/apps/settle-lockscreen.svg
 ```
 
 Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, because the current one is stored there.

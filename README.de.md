@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="data/settle-lockscreen.svg" width="96" alt="Symbol von Settle Lockscreen">
+  <img src="docs/icon.svg" width="96" alt="Symbol von Settle Lockscreen">
 </p>
 
 # Settle Lockscreen
@@ -22,7 +22,6 @@
 | **Klarer Sperrbildschirm** | Legt fest, wie viel von GNOMEs Unschärfe und Abdunklung bleibt, getrennt für Uhr und Passwortfeld | Angeboten in [Pull Request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Noch nicht angeboten |
 | **Verträgt sich mit Blur my Shell** | Zeigt das Video auch, wenn in Blur my Shell der „Sperrbildschirm“ an ist. Solange Settle ein Video zu spielen hat, gelten dort die Unschärfe-Einstellungen von Settle | Noch nicht angeboten |
-| **App-Symbol** | Öffnet die Einstellungen aus der App-Übersicht, ohne Terminal | Noch nicht angeboten |
 
 Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
 
@@ -44,18 +43,11 @@ Ab- und wieder anmelden, dann:
 gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 ```
 
-Für das App-Symbol, im selben Ordner:
-
-```bash
-install -Dm644 data/settle-lockscreen.desktop -t ~/.local/share/applications
-install -Dm644 data/settle-lockscreen.svg -t ~/.local/share/icons/hicolor/scalable/apps
-```
-
 ## Benutzen
 
 Das Einstellungsfenster ist auf Englisch.
 
-1. **Settle Lockscreen** in der App-Übersicht öffnen.
+1. Die Einstellungen öffnen: im Erweiterungs-Manager, in der App „Erweiterungen“ oder mit `gnome-extensions prefs settle-lockscreen@uofm-matt.github.io`.
 2. Bei **Video** einen Clip wählen und, wenn du magst, einen zweiten bei **Video in the dark style**.
 3. **Make the first frame the wallpaper** anklicken. Das ersetzt deinen Hintergrund.
 4. **Blur behind the clock** und **Darkening behind the clock** auf 0 stellen. Dann ist das Video klar, bis du dein Passwort eingibst.
@@ -85,8 +77,6 @@ Das Einstellungsfenster ist auf Englisch.
 
 ```bash
 gnome-extensions uninstall settle-lockscreen@uofm-matt.github.io
-rm ~/.local/share/applications/settle-lockscreen.desktop
-rm ~/.local/share/icons/hicolor/scalable/apps/settle-lockscreen.svg
 ```
 
 Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` löschst, denn dort liegt der aktuelle.
