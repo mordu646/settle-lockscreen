@@ -12,7 +12,15 @@ The frame and the user name stay readable by every local user until a login more
 
 ## What a system install needs
 
-Nothing in this repository does this; whatever installs the extension system-wide must.
+`tools/login-screen.sh` does this on Fedora, for one user and one clip, and takes it away again:
+
+```bash
+tools/pack.sh login
+sudo tools/login-screen.sh install /path/to/clip.mp4
+sudo tools/login-screen.sh remove
+```
+
+If signing in ever fails, switch to a text console with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd>, sign in there and run the `remove` line. Anything else that installs the extension system-wide must see to the same list:
 
 - The extension in `/usr/share/gnome-shell/extensions/settle-lockscreen@uofm-matt.github.io/`: the contents of `settle-lockscreen-login.zip` from `tools/pack.sh login`, with `glib-compile-schemas` run on its `schemas` directory there. Everything readable by the greeter user. That zip's `metadata.json` lists `gdm` in `session-modes`, and it has a second schema, `org.gnome.shell.extensions.settle-lockscreen.login`, for the login screen's own settings.
 - `settle-lockscreen-login.service` from the zip in `/etc/systemd/user/`, enabled for every user with `systemctl --global enable settle-lockscreen-login.service`. It runs `takeFrame.js` from the extension's directory before each GNOME session starts, and does nothing for a user without `~/.local/share/settle-lockscreen`. A user manager already running when it is enabled picks it up only after it restarts (a reboot, or logging out fully) or after `systemctl --user daemon-reload`.
