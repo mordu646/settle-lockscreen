@@ -22,7 +22,7 @@
 | **Klarer Sperrbildschirm** | Legt fest, wie viel von GNOMEs Unschärfe und Abdunklung bleibt, getrennt für Uhr und Passwortfeld | Angeboten in [Pull Request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Noch nicht angeboten |
 | **Verträgt sich mit Blur my Shell** | Zeigt das Video auch, wenn in Blur my Shell der „Sperrbildschirm“ an ist. Solange Settle ein Video zu spielen hat, gelten dort die Unschärfe-Einstellungen von Settle | Noch nicht angeboten |
-| **Bis zum Ende laufen** | Nach dem Entsperren wird das Video erst am Ende des Clips langsamer statt nach ein paar Sekunden mitten in der Bewegung | Noch nicht angeboten |
+| **Bis zum Ende laufen** | Nach dem Entsperren wird das Video erst am Ende des Clips langsamer statt nach ein paar Sekunden mitten in der Bewegung. Nach dem Anmelden mit eingerichtetem Anmeldebildschirm läuft es bis dahin auf dem Desktop weiter | Noch nicht angeboten |
 
 Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
 
@@ -68,7 +68,7 @@ tools/pack.sh login
 sudo tools/login-screen.sh install /pfad/zum/clip.mp4
 ```
 
-Das installiert die Erweiterung systemweit und legt deine eigene Kopie beiseite. Das Anmelden dauert ein paar Sekunden länger, weil das Video erst ausläuft. Rückgängig machst du es mit `sudo tools/login-screen.sh remove`. Mehr dazu in den [Notizen zum Anmeldebildschirm (englisch)](docs/login-screen.md).
+Das installiert die Erweiterung systemweit und legt deine eigene Kopie beiseite. Das Anmelden dauert ein paar Sekunden länger, weil das Video erst ausläuft. Mit **Play to the end** läuft es danach auf dem Desktop bis zum Ende des Clips weiter. Rückgängig machst du es mit `sudo tools/login-screen.sh remove`. Mehr dazu in den [Notizen zum Anmeldebildschirm (englisch)](docs/login-screen.md).
 
 ### Gut zu wissen
 
@@ -101,7 +101,7 @@ Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` l�
 
 - **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll. Dazu ein Neustart mit Anmeldung bei eingerichtetem Anmeldebildschirm.
 - **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand. Dasselbe auch mit eingeschaltetem „Sperrbildschirm“ in Blur my Shell.
-- **Play to the end:** in derselben Shell mit einem Clip von 20 Sekunden, auch mit erneutem Sperren, während das Video noch läuft.
+- **Play to the end:** in derselben Shell mit einem Clip von 20 Sekunden, auch mit erneutem Sperren, während das Video noch läuft, und nach einer nachgestellten Anmeldung.
 - **Nicht getestet:** echte externe Monitore und GNOME 50. ESLint und Shellcheck liefen für die Änderungen nicht.
 
 </details>

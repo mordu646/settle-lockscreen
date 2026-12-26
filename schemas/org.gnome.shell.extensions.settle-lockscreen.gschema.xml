@@ -32,7 +32,7 @@
     <key name="settle-at-end" type="b">
       <default>false</default>
       <summary>Play on to the end of the clip before it stops</summary>
-      <description>The slow-down then ends where the clip does, however long that takes. settle-delay-ms is the least it plays on.</description>
+      <description>The slow-down then ends where the clip does, however long that takes. settle-delay-ms is the least it plays on. After a login with the login screen set up, the video plays on over the desktop from the login screen's last frame.</description>
     </key>
     <key name="play-in-power-saver" type="b">
       <default>false</default>

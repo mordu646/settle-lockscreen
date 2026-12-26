@@ -97,6 +97,8 @@ export class LockScreen {
             this._playedThisLock = false;
             if (this._state === State.SETTLING)
                 this._resume();
+            else if (this._state === State.STARTING)
+                this._keepStarting();
             else if (this._state === State.IDLE)
                 this._scheduleStart();
         } else if (this._state === State.PLAYING) {
@@ -147,20 +149,32 @@ export class LockScreen {
         }
     }
 
+    // After a login: plays from the wallpaper's frame to the end of the clip.
+    playOn() {
+        if (this._state === State.IDLE && !Main.screenShield.locked)
+            this._scheduleStart(false);
+    }
+
+    // Locked while playOn() was starting: this is the lock's video now.
+    _keepStarting() {
+        this._playedThisLock = true;
+        this._ensureBackground();
+    }
+
     // Hack: at a lock the shell rebuilds this class once for each earlier
     // extension it disables, all in one turn, so the start waits for the next.
-    _scheduleStart() {
+    _scheduleStart(locked = true) {
         this._timers.remove(this._startId);
         this._startId = this._timers.after(0, () => {
             this._startId = 0;
-            this._start().catch(error => {
+            this._start(locked).catch(error => {
                 if (logErrorUnlessCancelled(error, 'Failed to play'))
                     this._stop();
             });
         });
     }
 
-    async _start() {
+    async _start(locked) {
         const setup = this._setup;
         const wallpaper = setup.wallpaper;
         const position = await setup.resumePosition(this._cancellable);
@@ -168,14 +182,14 @@ export class LockScreen {
         if (position === null || setup.wallpaper !== wallpaper)
             return;
 
-        if (this._state !== State.IDLE || !Main.screenShield.locked ||
-            this._playedThisLock || !this._power.on ||
+        if (this._state !== State.IDLE || Main.screenShield.locked !== locked ||
+            (locked && this._playedThisLock) || !this._power.on ||
             whyNotPlaying(this._settings, setup.videoPath))
             return;
 
         this._state = State.STARTING;
-        this._playedThisLock = true;
-        this._ensureBackground();
+        if (locked)
+            this._keepStarting();
         const focused = global.display.focus_window;
         const video = new Video(this._settings, setup.videoPath, {
             onGone: () => {
@@ -196,7 +210,8 @@ export class LockScreen {
         // Hack: wallpaper actors are reachable only through their managers
         const managers = [
             ...Main.layoutManager._bgManagers,
-            ...Main.screenShield._dialog._bgManagers,
+            ...Main.screenShield._dialog?._bgManagers ?? [],
+            ...this._overviewManagers(),
         ];
         for (const manager of managers) {
             this._addLayer(manager.backgroundActor);
@@ -212,8 +227,26 @@ export class LockScreen {
             focused.focus(global.display.get_current_time_roundtrip());
 
         await this._timers.sleep(FADE_IN_MS, this._cancellable);
-        if (video === this._video && this._state === State.PLAYING)
+        if (video !== this._video || this._state !== State.PLAYING)
+            return;
+
+        if (Main.screenShield.locked)
             video.setPlaying(this._power.on);
+        else
+            this._settle(0);
+    }
+
+    // Hack: a session starts in the overview, whose workspaces have wallpaper
+    // actors of their own
+    _overviewManagers() {
+        const views = Main.overview.visible
+            ? Main.overview._overview.controls._workspacesDisplay
+                ._workspacesViews
+            : [];
+        return views
+            .flatMap(view => view._workspaces ?? [view._workspace])
+            .map(workspace => workspace?._background?._bgManager)
+            .filter(manager => manager?.backgroundActor);
     }
 
     // Locked again during a settle: play on.

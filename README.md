@@ -22,7 +22,7 @@
 | **Clear lock screen** | Sets how much of GNOME's blur and darkening stays, separately behind the clock and behind the password | Offered in [pull request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Not yet offered |
 | **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Not yet offered |
-| **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be | Not yet offered |
+| **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be. After a login with the login screen set up, it plays on over the desktop until then | Not yet offered |
 
 Without changes in the preferences, the extension looks and works like the original.
 
@@ -66,7 +66,7 @@ tools/pack.sh login
 sudo tools/login-screen.sh install /path/to/clip.mp4
 ```
 
-This installs the extension system-wide and sets your own copy aside. Signing in takes a few seconds longer, because the video slows to a stop first. To undo it, run `sudo tools/login-screen.sh remove`. More in [the login screen's notes](docs/login-screen.md).
+This installs the extension system-wide and sets your own copy aside. Signing in takes a few seconds longer, because the video slows to a stop first. With **Play to the end** it then plays on over the desktop to the end of the clip. To undo it, run `sudo tools/login-screen.sh remove`. More in [the login screen's notes](docs/login-screen.md).
 
 ### Good to know
 
@@ -99,7 +99,7 @@ Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, b
 
 - **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log. Also one restart and sign-in with the login screen set up.
 - **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked. The same with Blur my Shell's lock screen blur on.
-- **Play to the end:** in the same shell with a 20-second clip, also locking again while the video plays on.
+- **Play to the end:** in the same shell with a 20-second clip, also locking again while the video plays on, and after a simulated login.
 - **Not tested:** real external monitors, and GNOME 50. ESLint and shellcheck have not been run on the changes.
 
 </details>
