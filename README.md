@@ -21,6 +21,7 @@
 |---|---|---|
 | **Clear lock screen** | Sets how much of GNOME's blur and darkening stays, separately behind the clock and behind the password | Offered in [pull request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Not yet offered |
+| **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Not yet offered |
 | **App icon** | Opens the preferences from the app overview, without a terminal | Not yet offered |
 
 Without changes in the preferences, the extension looks and works like the original.
@@ -70,7 +71,7 @@ install -Dm644 data/settle-lockscreen.svg -t ~/.local/share/icons/hicolor/scalab
 
 ## Troubleshooting
 
-**The video does not show.** Look at **Status** in the preferences, which says why. If you use Blur my Shell, turn off its lock screen blur, because it covers the video.
+**The video does not show.** Look at **Status** in the preferences, which says why.
 
 **"Make the first frame the wallpaper" does nothing.** Choose a video first.
 
@@ -92,7 +93,7 @@ Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, b
 <summary><b>What was tested, and what was not</b></summary>
 
 - **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log.
-- **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked.
+- **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked. The same with Blur my Shell's lock screen blur on.
 - **Not tested:** real external monitors, GNOME 50, and the variant for the login screen. ESLint and shellcheck have not been run on the changes.
 
 </details>

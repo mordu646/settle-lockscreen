@@ -11,6 +11,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {logErrorUnlessCancelled} from 'resource:///org/gnome/shell/misc/errorUtils.js';
 
 import {DisplayPower} from './display.js';
+import {LockBackground} from './lockBackground.js';
 import {LockBlur} from './lockBlur.js';
 import {Setup, whyNotPlaying} from './setup.js';
 import {Timers} from './timing.js';
@@ -55,7 +56,10 @@ export class LockScreen {
                 /* eslint-enable no-invalid-this */
             });
 
+        this._background = new LockBackground();
         this._blur = new LockBlur(settings);
+        Main.layoutManager.connectObject('monitors-changed',
+            () => this._keepBackgroundLater(), this);
         Main.screenShield.connectObject('locked-changed',
             () => this._onLockedChanged(), this);
         this._power = new DisplayPower(() => this._onDisplayPower());
@@ -76,6 +80,9 @@ export class LockScreen {
 
         this._blur.destroy();
         this._blur = null;
+        this._background.destroy();
+        this._background = null;
+        Main.layoutManager.disconnectObject(this);
         Main.screenShield.disconnectObject(this);
         this._power.destroy();
         this._power = null;
@@ -109,11 +116,29 @@ export class LockScreen {
             this._scheduleStart();
     }
 
+    // Gives the video a place on the lock screen if there is none.
+    _ensureBackground() {
+        const dialog = this._background.ensure();
+        if (dialog)
+            this._blur.adopt(dialog);
+    }
+
+    // An extension that made its own lock screen background makes it anew when
+    // the monitors or the style change, so this waits until it has.
+    _keepBackgroundLater() {
+        this._timers.after(0, () => {
+            if (Main.screenShield.locked && this._playedThisLock)
+                this._ensureBackground();
+        });
+    }
+
     // The shell shows the other style's wallpaper now, so its video takes
     // over. The one that was playing keeps the position it last stopped at.
     _onStyleChanged() {
-        if (!this._setup.hasDarkVideo)
+        if (!this._setup.hasDarkVideo) {
+            this._keepBackgroundLater();
             return;
+        }
 
         this._stop();
         if (Main.screenShield.locked) {
@@ -150,6 +175,7 @@ export class LockScreen {
 
         this._state = State.STARTING;
         this._playedThisLock = true;
+        this._ensureBackground();
         const focused = global.display.focus_window;
         const video = new Video(this._settings, setup.videoPath, {
             onGone: () => {
@@ -195,6 +221,7 @@ export class LockScreen {
         this._settling.cancel();
         this._state = State.PLAYING;
         this._playedThisLock = true;
+        this._ensureBackground();
         this._video.fade(255, FADE_IN_MS);
         this._video.resume(this._power.on);
     }

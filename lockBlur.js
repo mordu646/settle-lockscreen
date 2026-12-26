@@ -27,14 +27,14 @@ export class LockBlur {
                 /* eslint-disable no-invalid-this */
                 return function (...args) {
                     originalMethod.call(this, ...args);
-                    lockBlur._adopt(this);
+                    lockBlur.adopt(this);
                 };
                 /* eslint-enable no-invalid-this */
             });
 
         const dialog = Main.screenShield._dialog;
         if (dialog instanceof UnlockDialog)
-            this._adopt(dialog);
+            this.adopt(dialog);
     }
 
     // Gives a dialog that is still there the shell's own look back.
@@ -55,7 +55,8 @@ export class LockBlur {
         this._effects = [];
     }
 
-    _adopt(dialog) {
+    // Scales the shell's values that the dialog's effects have now.
+    adopt(dialog) {
         this._forget();
         for (const widget of dialog._backgroundGroup) {
             const effect = widget.get_effect('blur');

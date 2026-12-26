@@ -39,7 +39,7 @@ Pick a clip that loops without a visible cut and is at least as large as your sc
 ## How it works
 
 - `extension.js` builds a `LockScreen` (`lockScreen.js`). The system install's `extension-login.js` also builds a `Greeter` (`greeter.js`) on the login screen, and in the session a `LoginFrame`, which takes the login screen's frame if `takeFrame.js` did not.
-- `video.js` is one playback, shared by both: mpv (`player.js`), its window, the layers that show it and how long it may play. `cover.js` makes a layer that covers a monitor. `lockBlur.js` scales the lock screen's blur and darkening, with the sums in `blend.js`. `setup.js` knows where the files are, whether everything needed to play is in place, and how to make a frame the wallpaper; the preferences window uses it too.
+- `video.js` is one playback, shared by both: mpv (`player.js`), its window, the layers that show it and how long it may play. `cover.js` makes a layer that covers a monitor. `lockBlur.js` scales the lock screen's blur and darkening, with the sums in `blend.js`. `lockBackground.js` makes a background for the video when another extension has replaced the shell's. `setup.js` knows where the files are, whether everything needed to play is in place, and how to make a frame the wallpaper; the preferences window uses it too.
 - With a video for each style, the dark one has its own files, named `-dark`, and changes only the dark wallpaper, so each resumes where it last stopped. If the style changes while the screen is locked, the other video takes over.
 - mpv draws into a window that is never shown. A `Clutter.Clone` of it sits inside each wallpaper actor, so whatever draws over the wallpaper draws over the video.
 - At unlock the video slows to a stop, mpv saves that frame as `~/.local/share/settle-lockscreen/new-frame.png`, and it becomes `stop-frame.png` and the desktop picture before the video fades away.
@@ -58,7 +58,7 @@ Things that bite when changing it:
 
 - **A pause at unlock on a busy desktop.** At unlock the shell re-enables every user extension and reloads its theme. On a laptop with a custom theme, a dock and desktop icons, that froze the video for about a second before the slow-down began. A lighter shell theme shortens it.
 - The lock screen blurs and darkens its background, and the video in it, unless the preferences turn that down. The login screen does neither, so its `dim` setting exists to match a login theme that darkens.
-- **An extension that replaces the lock screen's background hides the video.** Blur my Shell does; turn off its lock screen blur.
+- An extension that replaces the lock screen's background, as Blur my Shell does, would hide the video. While there is a video to play, the shell's own kind of background goes on top, so the other extension's blur is not seen there.
 - Measured while playing: on VMs without a GPU about 45% of one core and 220 MB; on an Intel laptop decoding 1080p H.264 in hardware, mpv used about 6% of one core and 155 MB. Nothing after settling.
 - Two monitors, and enabling the second one while locked, were tested only with virtual monitors in a headless GNOME 51 shell, not with real ones.
 - Version 0.3 was tested in VMs on Fedora 44 (GNOME 50) and Ubuntu 26.10 (GNOME 51). Version 0.1 was also tested on Ubuntu 26.04, Fedora Rawhide and an Intel laptop running GNOME 51, and earlier versions also ran on CachyOS (GNOME 51).

@@ -21,6 +21,7 @@
 |---|---|---|
 | **Klarer Sperrbildschirm** | Legt fest, wie viel von GNOMEs Unschärfe und Abdunklung bleibt, getrennt für Uhr und Passwortfeld | Angeboten in [Pull Request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
 | **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Noch nicht angeboten |
+| **Verträgt sich mit Blur my Shell** | Zeigt das Video auch, wenn in Blur my Shell der „Sperrbildschirm“ an ist. Solange Settle ein Video zu spielen hat, gelten dort die Unschärfe-Einstellungen von Settle | Noch nicht angeboten |
 | **App-Symbol** | Öffnet die Einstellungen aus der App-Übersicht, ohne Terminal | Noch nicht angeboten |
 
 Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
@@ -72,7 +73,7 @@ Das Einstellungsfenster ist auf Englisch.
 
 ## Wenn etwas nicht klappt
 
-**Das Video erscheint nicht.** Unter **Status** in den Einstellungen steht der Grund. Wenn du Blur my Shell nutzt, schalte dort die Unschärfe für den Sperrbildschirm aus, denn sie verdeckt das Video.
+**Das Video erscheint nicht.** Unter **Status** in den Einstellungen steht der Grund.
 
 **„Make the first frame the wallpaper“ tut nichts.** Wähle zuerst ein Video.
 
@@ -94,7 +95,7 @@ Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` l�
 <summary><b>Was getestet ist und was nicht</b></summary>
 
 - **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll.
-- **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand.
+- **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand. Dasselbe auch mit eingeschaltetem „Sperrbildschirm“ in Blur my Shell.
 - **Nicht getestet:** echte externe Monitore, GNOME 50 und die Variante für den Anmeldebildschirm. ESLint und Shellcheck liefen für die Änderungen nicht.
 
 </details>

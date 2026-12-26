@@ -30,6 +30,7 @@ Each use is marked `Hack:` in the code.
 - `BackgroundManager.prototype._createBackgroundActor`, wrapped with an `InjectionManager`: wallpaper actors the shell creates while the video plays (a monitor change, the lock screen's own) get a layer too.
 - `Main.layoutManager._bgManagers` and the unlock dialog's `_bgManagers`, reached through `Main.screenShield._dialog`: the only way to reach the wallpaper actors, and their `changed` signal says when the new wallpaper has loaded.
 - `UnlockDialog.prototype._updateBackgroundEffects`, wrapped with an `InjectionManager`, with the dialog's `_backgroundGroup` and `_adjustment`: the shell sets its blur there, and `lockBlur.js` scales it, following the adjustment from the clock (0) to the password (1). An effect that would change nothing is turned off. A disable gives the shell's values back.
+- The unlock dialog's `_bgManagers` is empty when another extension has replaced its backgrounds. `lockBackground.js` then adds the shell's kind to `_backgroundGroup` and `_bgManagers`, where the shell or the other extension destroys them on a rebuild. They are made again on the next main-loop turn after a change of monitors or style.
 - The focus is given back to the window that had it, since mapping mpv's window took it.
 
 The system install also uses:
