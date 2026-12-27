@@ -20,9 +20,9 @@
 | Feature | What it does | In the original? |
 |---|---|---|
 | **Clear lock screen** | Sets how much of GNOME's blur and darkening stays, separately behind the clock and behind the password | Offered in [pull request 1](https://github.com/uofm-matt/settle-lockscreen/pull/1) |
-| **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Not yet offered |
-| **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Not yet offered |
-| **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be. After a login with the login screen set up, it plays on over the desktop until then | Not yet offered |
+| **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
+| **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
+| **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be. After a login with the login screen set up, it plays on over the desktop until then | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
 
 Without changes in the preferences, the extension looks and works like the original.
 
