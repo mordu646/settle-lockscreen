@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 mordu
 
-# Usage: sudo tools/login-screen.sh install CLIP
+# Usage: sudo tools/login-screen.sh install CLIP [DARK_CLIP]
 #        sudo tools/login-screen.sh remove
 # Sets up the login screen as docs/login-screen.md describes, or takes all of
-# it away again. "install" needs settle-lockscreen-login.zip from
+# it away again. With DARK_CLIP, the login screen plays that one after a
+# session in the dark style. "install" needs settle-lockscreen-login.zip from
 # "tools/pack.sh login". A copy of the extension in the home of the user who
 # runs sudo is set aside by "install" and put back by "remove".
 # ROOT=DIR works on a directory tree instead of the system, for tests.
@@ -18,11 +19,12 @@ root=${ROOT:-}
 zip=$(dirname "$0")/../settle-lockscreen-login.zip
 ext=$root/usr/share/gnome-shell/extensions/$uuid
 share=$root/usr/local/share/settle-lockscreen
+style=$root/var/lib/settle-lockscreen
 tmpfiles=$root/etc/tmpfiles.d/settle-lockscreen.conf
 dconf=$root/etc/dconf/db/gdm.d/90-settle-lockscreen
 
 usage() {
-    echo 'Usage: sudo tools/login-screen.sh install CLIP | remove' >&2
+    echo 'Usage: sudo tools/login-screen.sh install CLIP [DARK_CLIP] | remove' >&2
     exit 2
 }
 
@@ -48,7 +50,7 @@ remove_files() {
     if [ -z "$root" ]; then
         systemctl --global disable "$unit" 2>/dev/null || true
     fi
-    rm -rf "$ext" "$share"
+    rm -rf "$ext" "$share" "$style"
     rm -f "$root/etc/systemd/user/$unit" "$tmpfiles" "$dconf"
     if [ -z "$root" ]; then
         rm -rf /run/settle-lockscreen-login
@@ -57,7 +59,7 @@ remove_files() {
 }
 
 case $#:${1:-} in
-2:install | 1:remove) ;;
+2:install | 3:install | 1:remove) ;;
 *) usage ;;
 esac
 
@@ -83,7 +85,10 @@ if [ "$1" = remove ]; then
 fi
 
 clip=$2
-[ -f "$clip" ] || { echo "No clip at $clip" >&2; exit 1; }
+dark=${3:-}
+for file in "$clip" ${dark:+"$dark"}; do
+    [ -f "$file" ] || { echo "No clip at $file" >&2; exit 1; }
+done
 [ -f "$zip" ] || { echo 'Run "tools/pack.sh login" first' >&2; exit 1; }
 if as_user test -e "$own" && as_user test -e "$aside"; then
     echo "Both $own and $aside exist; remove one of them first" >&2
@@ -108,9 +113,25 @@ mkdir -p "$ext" "$share" "${tmpfiles%/*}" "${dconf%/*}" \
     "$root/etc/systemd/user"
 unzip -q "$zip" -d "$ext"
 glib-compile-schemas --strict "$ext/schemas"
-cp "$clip" "$share/clip.mp4"
-ffmpeg -v error -y -i "$share/clip.mp4" -frames:v 1 -q:v 2 \
-    "$share/first-frame.jpg" </dev/null
+add_clip() {
+    cp "$1" "$share/clip$2.mp4"
+    ffmpeg -v error -y -i "$share/clip$2.mp4" -frames:v 1 -q:v 2 \
+        "$share/first-frame$2.jpg" </dev/null
+}
+add_clip "$clip" ''
+if [ -n "$dark" ]; then
+    add_clip "$dark" -dark
+    # the user's session keeps a file here while it is dark; until the next
+    # login the old version runs, so the first one is made here
+    mkdir -p "$style"
+    if [ -z "$root" ]; then
+        chown "$SUDO_USER:" "$style"
+    fi
+    if [ "$(as_user env HOME="$home" gsettings get \
+        org.gnome.desktop.interface color-scheme)" = "'prefer-dark'" ]; then
+        as_user touch "$style/dark"
+    fi
+fi
 chmod -R u=rwX,go=rX "$ext" "$share"
 
 mv "$ext/$unit" "$root/etc/systemd/user/$unit"
@@ -122,11 +143,11 @@ disable-user-extensions=false
 
 [org/gnome/desktop/background]
 picture-uri='file:///usr/local/share/settle-lockscreen/first-frame.jpg'
-picture-uri-dark='file:///usr/local/share/settle-lockscreen/first-frame.jpg'
+picture-uri-dark='file:///usr/local/share/settle-lockscreen/first-frame${dark:+-dark}.jpg'
 EOF
 
 if [ -z "$root" ]; then
-    restorecon -R "$ext" "$share" "$tmpfiles" "$dconf" \
+    restorecon -R "$ext" "$share" "$style" "$tmpfiles" "$dconf" \
         "/etc/systemd/user/$unit" 2>/dev/null || true
     systemd-tmpfiles --create "$tmpfiles"
     systemctl --global enable "$unit"
