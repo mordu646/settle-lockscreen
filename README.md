@@ -23,6 +23,7 @@
 | **Day and night** | Plays a second video in the dark style, with its own wallpaper and its own position | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
 | **Works with Blur my Shell** | Shows the video even when Blur my Shell's lock screen blur is on. While Settle has a video to play, its own blur settings apply there | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
 | **Play to the end** | After unlock, the video slows down at the end of the clip instead of a few seconds later, wherever it happens to be. After a login with the login screen set up, it plays on over the desktop until then | Offered in [pull request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
+| **Login screen in both styles** | The login screen starts in the style last used, and its own switch changes the video | Offered in [pull request 3](https://github.com/uofm-matt/settle-lockscreen/pull/3) |
 
 Without changes in the preferences, the extension looks and works like the original.
 

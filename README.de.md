@@ -23,6 +23,7 @@
 | **Tag und Nacht** | Spielt im dunklen Stil ein zweites Video ab, mit eigenem Hintergrund und eigener Position | Angeboten in [Pull Request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
 | **Verträgt sich mit Blur my Shell** | Zeigt das Video auch, wenn in Blur my Shell der „Sperrbildschirm“ an ist. Solange Settle ein Video zu spielen hat, gelten dort die Unschärfe-Einstellungen von Settle | Angeboten in [Pull Request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
 | **Bis zum Ende laufen** | Nach dem Entsperren wird das Video erst am Ende des Clips langsamer statt nach ein paar Sekunden mitten in der Bewegung. Nach dem Anmelden mit eingerichtetem Anmeldebildschirm läuft es bis dahin auf dem Desktop weiter | Angeboten in [Pull Request 2](https://github.com/uofm-matt/settle-lockscreen/pull/2) |
+| **Anmeldebildschirm in hell und dunkel** | Der Anmeldebildschirm startet im zuletzt benutzten Stil, und der Schalter dort wechselt das Video | Angeboten in [Pull Request 3](https://github.com/uofm-matt/settle-lockscreen/pull/3) |
 
 Solange du in den Einstellungen nichts änderst, verhält sich die Erweiterung wie das Original.
 
