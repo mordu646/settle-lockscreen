@@ -68,7 +68,7 @@ tools/pack.sh login
 sudo tools/login-screen.sh install /pfad/zum/clip.mp4 /pfad/zum/dunklen-clip.mp4
 ```
 
-Das zweite Video ist für den dunklen Stil und kann wegfallen. Der Anmeldebildschirm zeigt den Stil, den du zuletzt benutzt hast.
+Das zweite Video ist für den dunklen Stil und kann wegfallen. Der Anmeldebildschirm zeigt den Stil, den du zuletzt benutzt hast. Schaltest du ihn dort um, wechselt das Video, und dein Desktop übernimmt den Stil.
 
 Das installiert die Erweiterung systemweit und legt deine eigene Kopie beiseite. Das Anmelden dauert ein paar Sekunden länger, weil das Video erst ausläuft. Mit **Play to the end** läuft es danach auf dem Desktop bis zum Ende des Clips weiter. Rückgängig machst du es mit `sudo tools/login-screen.sh remove`. Mehr dazu in den [Notizen zum Anmeldebildschirm (englisch)](docs/login-screen.md).
 
