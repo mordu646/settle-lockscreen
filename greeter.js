@@ -4,6 +4,7 @@
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 
 import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -14,12 +15,14 @@ import {logErrorUnlessCancelled} from 'resource:///org/gnome/shell/misc/errorUti
 
 import {DisplayPower} from './display.js';
 import {leaveFrame} from './handOff.js';
+import {wasDark} from './loginStyle.js';
 import {whyNotPlaying} from './setup.js';
 import {Timers} from './timing.js';
 import {Video} from './video.js';
 
 // the greeter user cannot read anyone's home
 const SYSTEM_CLIP = '/usr/local/share/settle-lockscreen/clip.mp4';
+const SYSTEM_DARK_CLIP = '/usr/local/share/settle-lockscreen/clip-dark.mp4';
 const FADE_IN_MS = 600;
 const FADE_OUT_MS = 400;
 // time for the screenshot and mpv's replies, after which the session starts
@@ -43,7 +46,7 @@ export class Greeter {
     constructor(settings, loginSettings) {
         this._settings = settings;
         this._loginSettings = loginSettings;
-        this._clip = settings.get_string('video-path') || SYSTEM_CLIP;
+        this._clip = null;
         this._state = State.IDLE;
         this._timers = new Timers();
         this._injectionManager = new InjectionManager();
@@ -133,9 +136,22 @@ export class Greeter {
         });
     }
 
+    // The dark style's clip after a session in the dark style, if there is one.
+    _chooseClip() {
+        const dark = this._settings.get_string('video-path-dark') ||
+            SYSTEM_DARK_CLIP;
+        if (wasDark() && GLib.file_test(dark, GLib.FileTest.IS_REGULAR))
+            return dark;
+
+        return this._settings.get_string('video-path') || SYSTEM_CLIP;
+    }
+
     async _start() {
-        if (this._state !== State.IDLE || !this._power.on ||
-            whyNotPlaying(this._settings, this._clip))
+        if (this._state !== State.IDLE || !this._power.on)
+            return;
+
+        this._clip = this._chooseClip();
+        if (whyNotPlaying(this._settings, this._clip))
             return;
 
         this._state = State.STARTING;

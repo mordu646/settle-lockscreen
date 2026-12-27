@@ -51,8 +51,8 @@ cp $schema.gschema.xml "$build/schemas"
 
 if [ "${1:-}" = login ]; then
     cp extension-login.js "$build/extension.js"
-    cp greeter.js handOff.js takeFrame.js settle-lockscreen-login.service \
-        "$build"
+    cp greeter.js handOff.js loginStyle.js takeFrame.js \
+        settle-lockscreen-login.service "$build"
     cp $schema.login.gschema.xml "$build/schemas"
     sed 's/"unlock-dialog"\]/"unlock-dialog", "gdm"]/' metadata.json \
         >"$build/metadata.json"

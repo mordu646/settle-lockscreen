@@ -43,7 +43,7 @@ Pick a clip that loops without a visible cut and is at least as large as your sc
 - With a video for each style, the dark one has its own files, named `-dark`, and changes only the dark wallpaper, so each resumes where it last stopped. If the style changes while the screen is locked, the other video takes over.
 - mpv draws into a window that is never shown. A `Clutter.Clone` of it sits inside each wallpaper actor, so whatever draws over the wallpaper draws over the video.
 - At unlock the video slows to a stop, mpv saves that frame as `~/.local/share/settle-lockscreen/new-frame.png`, and it becomes `stop-frame.png` and the desktop picture before the video fades away.
-- `handOff.js` carries the login screen's last frame to the session, and `takeFrame.js` with `settle-lockscreen-login.service` takes it before the shell starts. None of them is in the extensions.gnome.org zip.
+- `handOff.js` carries the login screen's last frame to the session, and `takeFrame.js` with `settle-lockscreen-login.service` takes it before the shell starts. `loginStyle.js` tells the login screen whether the session is in the dark style. None of them is in the extensions.gnome.org zip.
 
 To check it, run `npm install` once, then `tools/check.sh` in a GNOME session with gjs, glib-compile-schemas and shellcheck installed. It lints, compiles the schemas, checks the promisified methods and settings keys against the code, and runs the tests in `tests/`.
 

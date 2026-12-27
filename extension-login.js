@@ -12,6 +12,7 @@ import {logErrorUnlessCancelled} from 'resource:///org/gnome/shell/misc/errorUti
 import {Greeter} from './greeter.js';
 import {takeFrame} from './handOff.js';
 import {LockScreen} from './lockScreen.js';
+import {LoginStyle} from './loginStyle.js';
 import {Setup} from './setup.js';
 import {Timers} from './timing.js';
 
@@ -95,6 +96,7 @@ export default class SettleLockscreenExtension extends Extension {
             const lockScreen = new LockScreen(settings);
             this._parts.push(lockScreen);
             this._parts.push(new LoginFrame(settings, lockScreen));
+            this._parts.push(new LoginStyle(settings));
         }
     }
 
