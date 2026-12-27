@@ -81,6 +81,19 @@ export class Setup {
             : [this];
     }
 
+    // The setup of the style that was chosen, or this one without a choice.
+    inStyle(dark) {
+        return typeof dark === 'boolean' && this.hasDarkVideo
+            ? new Setup(this._settings, dark)
+            : this;
+    }
+
+    // as the shell's own switch sets it
+    setStyle(dark) {
+        this.interface.set_string('color-scheme',
+            dark ? 'prefer-dark' : 'default');
+    }
+
     _stylePath(name, extension) {
         return this.path(`${name}${this.isDark ? '-dark' : ''}.${extension}`);
     }

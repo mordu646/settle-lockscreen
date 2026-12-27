@@ -123,6 +123,10 @@ export class Video {
         return this._player.slowToStop(delay, ramp, cancellable, atEnd);
     }
 
+    position() {
+        return this._player.get('time-pos');
+    }
+
     screenshot(path) {
         return this._player.command('screenshot-to-file', path, 'video');
     }
@@ -134,7 +138,7 @@ export class Video {
 
     stop() {
         this._timers.clear();
-        this._adoption.reject(new GLib.Error(Gio.IOErrorEnum,
+        this._adoption?.reject(new GLib.Error(Gio.IOErrorEnum,
             Gio.IOErrorEnum.CANCELLED, 'Video stopped'));
         this._budget.pause();
         this.clearLayers();

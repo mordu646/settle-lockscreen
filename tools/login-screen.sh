@@ -127,7 +127,7 @@ if [ -n "$dark" ]; then
     if [ -z "$root" ]; then
         chown "$SUDO_USER:" "$style"
     fi
-    if [ "$(as_user env HOME="$home" gsettings get \
+    if [ "$(as_user env -u XDG_RUNTIME_DIR HOME="$home" gsettings get \
         org.gnome.desktop.interface color-scheme)" = "'prefer-dark'" ]; then
         as_user touch "$style/dark"
     fi
