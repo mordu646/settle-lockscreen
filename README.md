@@ -99,7 +99,7 @@ Choose another wallpaper before you delete `~/.local/share/settle-lockscreen`, b
 <details>
 <summary><b>What was tested, and what was not</b></summary>
 
-- **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log. Also one restart and sign-in with the login screen set up.
+- **On the MacBook:** locking and unlocking in the light and the dark style, with no errors from the extension or mpv in the system log. Also restarts and sign-ins with the login screen set up, in the dark style and with its style switch.
 - **In a separate GNOME 51 shell with virtual monitors:** two monitors, enabling the second one while locked, locking again during the slow-down, and changing the style while locked. The same with Blur my Shell's lock screen blur on.
 - **Play to the end:** in the same shell with a 20-second clip, also locking again while the video plays on, and after a simulated login.
 - **Not tested:** real external monitors, and GNOME 50. ESLint and shellcheck have not been run on the changes.

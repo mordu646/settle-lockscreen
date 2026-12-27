@@ -101,7 +101,7 @@ Wähle einen anderen Hintergrund, bevor du `~/.local/share/settle-lockscreen` l�
 <details>
 <summary><b>Was getestet ist und was nicht</b></summary>
 
-- **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll. Dazu ein Neustart mit Anmeldung bei eingerichtetem Anmeldebildschirm.
+- **Auf dem MacBook:** Sperren und Entsperren im hellen und im dunklen Stil, ohne Fehler der Erweiterung oder von mpv im Systemprotokoll. Dazu Neustarts und Anmeldungen bei eingerichtetem Anmeldebildschirm, im dunklen Stil und mit dem Umschalter dort.
 - **In einer getrennten GNOME-51-Shell mit virtuellen Monitoren:** zwei Monitore, Zuschalten des zweiten im gesperrten Zustand, erneutes Sperren während des Auslaufens und Stilwechsel im gesperrten Zustand. Dasselbe auch mit eingeschaltetem „Sperrbildschirm“ in Blur my Shell.
 - **Play to the end:** in derselben Shell mit einem Clip von 20 Sekunden, auch mit erneutem Sperren, während das Video noch läuft, und nach einer nachgestellten Anmeldung.
 - **Nicht getestet:** echte externe Monitore und GNOME 50. ESLint und Shellcheck liefen für die Änderungen nicht.
