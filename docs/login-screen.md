@@ -12,13 +12,19 @@ The frame and the user name stay readable by every local user until a login more
 
 With `settle-at-end` in the user's settings, the session does not stop at that frame. A second after the shell's startup is complete, `LockScreen.playOn()` starts mpv at the frame's position, over the desktop and the overview's workspaces, and the video plays to the end of the clip and settles there as after an unlock. Signing in takes no longer for it. The login screen itself ignores the key. A workspace in the overview has square corners while the video plays over it.
 
+## The dark style
+
+The login screen comes before any session, and its user cannot read the user's settings. So while the session is in the dark style and has a dark video, `loginStyle.js` keeps an empty file, `/var/lib/settle-lockscreen/dark`. If it is there, the login screen plays `clip-dark.mp4`, else `clip.mp4`. Only its presence counts; nothing in it is read. The frame handed over then belongs to the dark clip, and the session takes it because it is in the dark style too.
+
+The directory belongs to one user, so the style is that user's, whoever signs in next. A style changed from outside the session, or while the extension is off, shows on the login screen only after the next login with it on.
+
 ## What a system install needs
 
-`tools/login-screen.sh` does this on Fedora, for one user and one clip, and takes it away again:
+`tools/login-screen.sh` does this on Fedora, for one user, and takes it away again. The second clip is for the dark style and can be left out:
 
 ```bash
 tools/pack.sh login
-sudo tools/login-screen.sh install /path/to/clip.mp4
+sudo tools/login-screen.sh install /path/to/clip.mp4 /path/to/dark-clip.mp4
 sudo tools/login-screen.sh remove
 ```
 
@@ -29,8 +35,9 @@ If signing in ever fails, switch to a text console with <kbd>Ctrl</kbd>+<kbd>Alt
 - `/etc/tmpfiles.d/settle-lockscreen.conf` containing `d /run/settle-lockscreen-login 2775 root gdm -`, applied once with `systemd-tmpfiles --create /etc/tmpfiles.d/settle-lockscreen.conf` and at every boot after. Without it the login screen still plays and signs in, but leaves no frame.
 - No copy of the extension in a user's `~/.local/share/gnome-shell/extensions/`. Both builds have the same UUID and the shell loads the user's copy first, so for a user with any copy there, the extensions.gnome.org build included, the session runs that copy: the unit below still puts the login frame in place, but the session's own fallback and the change to the startup animation are lost.
 - The clip where the greeter can read it, by default `/usr/local/share/settle-lockscreen/clip.mp4`.
+- For a clip of its own in the dark style, that clip as `clip-dark.mp4` next to it, the same file content as the user's dark video, and a directory `/var/lib/settle-lockscreen` that belongs to the user.
 - A dconf profile for gdm that reads `system-db:gdm`. Fedora's packaged profile already does; Ubuntu 26.04 and 26.10 need `/etc/dconf/profile/gdm` with `user-db:user`, `system-db:gdm` and their `file-db:` line.
-- A file in `/etc/dconf/db/gdm.d/`, then `dconf update`, with `[org/gnome/shell]` `enabled-extensions=[...]` and `disable-user-extensions=false`; under `[org/gnome/shell/extensions/settle-lockscreen]` any of `video-path`, `lock-play-seconds`, `settle-delay-ms`, `settle-ramp-ms`, `hardware-decoding` and `play-in-power-saver`; and under `[org/gnome/shell/extensions/settle-lockscreen/login]` any of `dim` (0 to 1) and `settle` (true or false). dconf does not merge a key across files, so `enabled-extensions` must be one list holding every greeter extension.
+- A file in `/etc/dconf/db/gdm.d/`, then `dconf update`, with `[org/gnome/shell]` `enabled-extensions=[...]` and `disable-user-extensions=false`; under `[org/gnome/shell/extensions/settle-lockscreen]` any of `video-path`, `video-path-dark`, `lock-play-seconds`, `settle-delay-ms`, `settle-ramp-ms`, `hardware-decoding` and `play-in-power-saver`; and under `[org/gnome/shell/extensions/settle-lockscreen/login]` any of `dim` (0 to 1) and `settle` (true or false). dconf does not merge a key across files, so `enabled-extensions` must be one list holding every greeter extension.
 - The greeter's picture set to the clip's first frame (`picture-uri` and `picture-uri-dark` of `org.gnome.desktop.background` in that gdm database), at a path the greeter can read. Otherwise the video fades in over a different picture.
 
 Not tested: plugging in a monitor while the greeter is up, and hardware decoding as the greeter user on a real GPU.
