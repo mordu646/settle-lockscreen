@@ -33,10 +33,8 @@ You need GNOME 50 or 51 with GDM, and mpv:
 
 ```bash
 sudo dnf install mpv
-git clone https://github.com/mordu646/settle-lockscreen.git
-cd settle-lockscreen
-tools/pack.sh
-gnome-extensions install --force settle-lockscreen@uofm-matt.github.io.shell-extension.zip
+curl -LO https://github.com/mordu646/settle-lockscreen/releases/latest/download/settle-lockscreen-mordu.zip
+gnome-extensions install --force settle-lockscreen-mordu.zip
 ```
 
 Log out and back in, then:
@@ -44,6 +42,11 @@ Log out and back in, then:
 ```bash
 gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 ```
+
+- **It takes the place of the original.** Both have the same ID, so only one can be installed, and your settings stay.
+- **There are no automatic updates.** New versions are on the [releases page](https://github.com/mordu646/settle-lockscreen/releases). If you install the original from extensions.gnome.org again, it replaces this one.
+- **If an MP4 clip stays black,** Fedora's own mpv may be missing the codec. A WebM clip works without extra packages, or use the codecs from [RPM Fusion](https://rpmfusion.org/Howto/Multimedia).
+- **From the source:** clone this repository, run `tools/pack.sh` and install the zip it makes.
 
 ## Usage
 
@@ -60,16 +63,18 @@ gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 
 ### On the login screen too
 
-The video can also play on GDM's login screen after a restart. The original has the code for this, and this fork adds a script for Fedora that sets it up:
+The video can also play on GDM's login screen after a restart. The original has the code for this, and this fork adds a script for Fedora that sets it up. It needs `ffmpeg` (`sudo dnf install ffmpeg-free`) and `unzip`:
 
 ```bash
-tools/pack.sh login
+curl -LO https://github.com/mordu646/settle-lockscreen/releases/latest/download/settle-lockscreen-login-setup.zip
+unzip settle-lockscreen-login-setup.zip
+cd settle-lockscreen-login
 sudo tools/login-screen.sh install /path/to/clip.mp4 /path/to/dark-clip.mp4
 ```
 
 The second video is for the dark style and can be left out. The login screen shows the style you last used. If you switch the style there, the video changes, and your desktop takes the style over.
 
-This installs the extension system-wide and sets your own copy aside. Signing in takes a few seconds longer, because the video slows to a stop first. With **Play to the end** it then plays on over the desktop to the end of the clip. To undo it, run `sudo tools/login-screen.sh remove`. More in [the login screen's notes](docs/login-screen.md).
+This installs the extension system-wide and sets your own copy aside. Signing in takes a few seconds longer, because the video slows to a stop first. With **Play to the end** it then plays on over the desktop to the end of the clip. To undo it, run `sudo tools/login-screen.sh remove` in the same folder. More in [the login screen's notes](docs/login-screen.md).
 
 ### Good to know
 

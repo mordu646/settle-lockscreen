@@ -33,10 +33,8 @@ Du brauchst GNOME 50 oder 51 mit GDM und mpv:
 
 ```bash
 sudo dnf install mpv
-git clone https://github.com/mordu646/settle-lockscreen.git
-cd settle-lockscreen
-tools/pack.sh
-gnome-extensions install --force settle-lockscreen@uofm-matt.github.io.shell-extension.zip
+curl -LO https://github.com/mordu646/settle-lockscreen/releases/latest/download/settle-lockscreen-mordu.zip
+gnome-extensions install --force settle-lockscreen-mordu.zip
 ```
 
 Ab- und wieder anmelden, dann:
@@ -44,6 +42,11 @@ Ab- und wieder anmelden, dann:
 ```bash
 gnome-extensions enable settle-lockscreen@uofm-matt.github.io
 ```
+
+- **Sie ersetzt das Original.** Beide haben dieselbe Kennung, darum kann nur eine installiert sein. Deine Einstellungen bleiben.
+- **Automatische Updates gibt es nicht.** Neue Fassungen stehen bei den [Releases](https://github.com/mordu646/settle-lockscreen/releases). Installierst du das Original von extensions.gnome.org neu, ersetzt es diese hier.
+- **Bleibt ein MP4-Clip schwarz,** fehlt Fedoras mpv vielleicht der Codec. Ein WebM-Clip geht ohne weitere Pakete, oder du nimmst die Codecs von [RPM Fusion](https://rpmfusion.org/Howto/Multimedia).
+- **Aus dem Quellcode:** dieses Repository klonen, `tools/pack.sh` ausführen und das entstandene ZIP installieren.
 
 ## Benutzen
 
@@ -62,16 +65,18 @@ Das Einstellungsfenster ist auf Englisch.
 
 ### Auch auf dem Anmeldebildschirm
 
-Das Video kann nach einem Neustart auch auf dem Anmeldebildschirm von GDM laufen. Der Code dafür stammt aus dem Original, dieser Fork ergänzt ein Skript, das es unter Fedora einrichtet:
+Das Video kann nach einem Neustart auch auf dem Anmeldebildschirm von GDM laufen. Der Code dafür stammt aus dem Original, dieser Fork ergänzt ein Skript, das es unter Fedora einrichtet. Es braucht `ffmpeg` (`sudo dnf install ffmpeg-free`) und `unzip`:
 
 ```bash
-tools/pack.sh login
+curl -LO https://github.com/mordu646/settle-lockscreen/releases/latest/download/settle-lockscreen-login-setup.zip
+unzip settle-lockscreen-login-setup.zip
+cd settle-lockscreen-login
 sudo tools/login-screen.sh install /pfad/zum/clip.mp4 /pfad/zum/dunklen-clip.mp4
 ```
 
 Das zweite Video ist für den dunklen Stil und kann wegfallen. Der Anmeldebildschirm zeigt den Stil, den du zuletzt benutzt hast. Schaltest du ihn dort um, wechselt das Video, und dein Desktop übernimmt den Stil.
 
-Das installiert die Erweiterung systemweit und legt deine eigene Kopie beiseite. Das Anmelden dauert ein paar Sekunden länger, weil das Video erst ausläuft. Mit **Play to the end** läuft es danach auf dem Desktop bis zum Ende des Clips weiter. Rückgängig machst du es mit `sudo tools/login-screen.sh remove`. Mehr dazu in den [Notizen zum Anmeldebildschirm (englisch)](docs/login-screen.md).
+Das installiert die Erweiterung systemweit und legt deine eigene Kopie beiseite. Das Anmelden dauert ein paar Sekunden länger, weil das Video erst ausläuft. Mit **Play to the end** läuft es danach auf dem Desktop bis zum Ende des Clips weiter. Rückgängig machst du es mit `sudo tools/login-screen.sh remove` im selben Ordner. Mehr dazu in den [Notizen zum Anmeldebildschirm (englisch)](docs/login-screen.md).
 
 ### Gut zu wissen
 
